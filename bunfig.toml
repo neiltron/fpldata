@@ -1,0 +1,15 @@
+[install]
+# Equivalent to `bun install --frozen-lockfile`
+frozenLockfile = false
+
+[install.cache]
+# The directory to use for the cache
+dir = "~/.bun/cache"
+
+[install.lockfile]
+# Whether to save the lockfile
+save = true
+
+[install.registry]
+# The default registry to use
+default = "https://registry.npmjs.org"

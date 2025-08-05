@@ -50,7 +50,41 @@ fpldata analyze all
 This project uses Bun workspaces. To get started:
 
 ```bash
+# Install dependencies
 bun install
-bun run build
-bun run dev
+
+# Build all packages
+./scripts/build.sh
+
+# Run CLI in development
+cd apps/cli && bun run dev
+```
+
+## Local Usage
+
+After building, you can use the CLI locally:
+
+```bash
+# Set your FPL data directory
+export FPL_DATA_DIR=/path/to/Fantasy-Premier-League2
+
+# Run commands
+cd apps/cli
+bun run src/index.ts config show
+bun run src/index.ts init
+bun run src/index.ts update
+bun run src/index.ts live standings
+```
+
+## Publishing to npm
+
+```bash
+# Login to npm
+npm login
+
+# Publish packages (from root)
+npm publish --workspace packages/core --access public
+npm publish --workspace packages/api --access public
+npm publish --workspace packages/scraper --access public
+npm publish --workspace apps/cli --access public
 ```
