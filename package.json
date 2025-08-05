@@ -6,11 +6,17 @@
     "packages/*",
     "apps/*"
   ],
+  "engines": {
+    "bun": ">=1.0.0"
+  },
   "scripts": {
     "build": "bun run build:packages && bun run build:apps",
     "build:packages": "bun workspaces run build",
     "build:apps": "bun --filter='./apps/*' run build",
     "dev": "bun --filter='./apps/cli' run dev",
+    "cli": "cd apps/cli && bun run src/index.ts",
+    "fpldata": "./scripts/dev.sh",
+    "setup": "bun install && ./scripts/build.sh",
     "test": "bun test",
     "lint": "bun run lint:packages && bun run lint:apps",
     "lint:packages": "bun --filter='./packages/*' run lint",

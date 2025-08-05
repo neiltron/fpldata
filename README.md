@@ -60,20 +60,49 @@ bun install
 cd apps/cli && bun run dev
 ```
 
-## Local Usage
+## Local Development Usage
 
-After building, you can use the CLI locally:
+There are several ways to run the CLI locally:
 
+### Method 1: Using the launcher script (Recommended)
 ```bash
-# Set your FPL data directory
+# From the fpldata directory
+./fpldata config show
+./fpldata init
+./fpldata update
+./fpldata live standings
+```
+
+### Method 2: Using npm/bun scripts
+```bash
+# From the fpldata directory
+bun run fpldata config show
+bun run cli init
+```
+
+### Method 3: Using the dev script directly
+```bash
+# From anywhere
+/path/to/fpldata/scripts/dev.sh config show
+```
+
+### Method 4: Direct execution
+```bash
+# From the fpldata directory
+cd apps/cli && bun run src/index.ts config show
+```
+
+### Quick Setup
+```bash
+# One-time setup
+cd queries/fpldata
+bun run setup  # This installs deps and builds everything
+
+# Set your FPL data directory (if not already in Fantasy-Premier-League2)
 export FPL_DATA_DIR=/path/to/Fantasy-Premier-League2
 
 # Run commands
-cd apps/cli
-bun run src/index.ts config show
-bun run src/index.ts init
-bun run src/index.ts update
-bun run src/index.ts live standings
+./fpldata config show
 ```
 
 ## Publishing to npm

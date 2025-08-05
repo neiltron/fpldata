@@ -2,7 +2,13 @@
   "extends": "../../tsconfig.json",
   "compilerOptions": {
     "rootDir": "./src",
-    "outDir": "./dist"
+    "outDir": "./dist",
+    "paths": {
+      "@neiltron/fpldata-core": ["../../packages/core/src/index.ts"],
+      "@neiltron/fpldata-core/*": ["../../packages/core/src/*"],
+      "@neiltron/fpldata-api": ["../../packages/api/src/index.ts"],
+      "@neiltron/fpldata-api/*": ["../../packages/api/src/*"]
+    }
   },
   "include": ["src/**/*"],
   "exclude": ["node_modules", "dist"],
