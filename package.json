@@ -1,0 +1,24 @@
+{
+  "name": "@neiltron/fpldata",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "bun run build:packages && bun run build:apps",
+    "build:packages": "bun workspaces run build",
+    "build:apps": "bun --filter='./apps/*' run build",
+    "dev": "bun --filter='./apps/cli' run dev",
+    "test": "bun test",
+    "lint": "bun run lint:packages && bun run lint:apps",
+    "lint:packages": "bun --filter='./packages/*' run lint",
+    "lint:apps": "bun --filter='./apps/*' run lint"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  }
+}
