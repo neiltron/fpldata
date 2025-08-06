@@ -60,7 +60,13 @@ export function updateCommand(program: Command, config: ConfigManager) {
         const spinner3 = ora('Updating manager rosters...').start();
         try {
           const scriptPath = path.join(config.dataDir, 'queries', 'fpl-roster2.py');
-          await runPythonScript(scriptPath, config.dataDir);
+          const args = [
+            '--league-id', config.leagueId.toString(),
+            '--season', config.currentSeason,
+            '--base-url', config.fplApiUrl,
+            '--gameweek', gameweek.toString()
+          ];
+          await runPythonScriptWithArgs(scriptPath, args, config.dataDir);
           spinner3.succeed('Updated manager rosters');
         } catch (error) {
           spinner3.fail('Failed to update manager rosters');
@@ -73,8 +79,12 @@ export function updateCommand(program: Command, config: ConfigManager) {
 }
 
 async function runPythonScript(scriptPath: string, cwd: string): Promise<void> {
+  return runPythonScriptWithArgs(scriptPath, [], cwd);
+}
+
+async function runPythonScriptWithArgs(scriptPath: string, args: string[], cwd: string): Promise<void> {
   return new Promise((resolve, reject) => {
-    const pythonProcess = spawn('python3', [scriptPath], { cwd });
+    const pythonProcess = spawn('python3', [scriptPath, ...args], { cwd });
     
     pythonProcess.stdout.on('data', (data) => {
       process.stdout.write(chalk.gray(`  ${data}`));

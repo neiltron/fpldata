@@ -16,7 +16,7 @@ export class ConfigManager {
     this.config = {
       currentSeason: process.env.FPL_SEASON || '25_26',
       dataSeason: this.seasonToData(process.env.FPL_SEASON || '25_26'),
-      leagueId: parseInt(process.env.FPL_LEAGUE_ID || '820322'),
+      leagueId: parseInt(process.env.FPL_LEAGUE_ID || '712348'),
       pocketbaseUrl: process.env.POCKETBASE_URL || 'https://pb.growcup.lol',
       fplApiUrl: process.env.FPL_API_URL || 'https://fantasy.premierleague.com/api',
       dataDir: baseDir

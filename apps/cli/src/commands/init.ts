@@ -49,9 +49,14 @@ export function initCommand(program: Command, config: ConfigManager) {
       if (!options.skipManagers) {
         const spinner = ora('Fetching league managers...').start();
         try {
-          // Run the Python script to fetch managers
+          // Run the Python script to fetch managers with dynamic parameters
           const scriptPath = path.join(config.dataDir, 'queries', 'fpl_league_managers.py');
-          await runPythonScript(scriptPath, config.dataDir);
+          const args = [
+            '--league-id', config.leagueId.toString(),
+            '--base-url', config.fplApiUrl,
+            '--output', config.getLeagueManagersPath()
+          ];
+          await runPythonScriptWithArgs(scriptPath, args, config.dataDir);
           spinner.succeed('Fetched league managers');
         } catch (error) {
           spinner.fail('Failed to fetch league managers');
@@ -77,9 +82,14 @@ export function initCommand(program: Command, config: ConfigManager) {
       if (!options.skipRosters) {
         const spinner = ora('Fetching manager rosters...').start();
         try {
-          // Run fpl-roster2.py
+          // Run fpl-roster2.py with dynamic parameters
           const scriptPath = path.join(config.dataDir, 'queries', 'fpl-roster2.py');
-          await runPythonScript(scriptPath, config.dataDir);
+          const args = [
+            '--league-id', config.leagueId.toString(),
+            '--season', config.currentSeason,
+            '--base-url', config.fplApiUrl
+          ];
+          await runPythonScriptWithArgs(scriptPath, args, config.dataDir);
           spinner.succeed('Fetched manager rosters');
         } catch (error) {
           spinner.fail('Failed to fetch manager rosters');
@@ -96,8 +106,12 @@ export function initCommand(program: Command, config: ConfigManager) {
 }
 
 async function runPythonScript(scriptPath: string, cwd: string): Promise<void> {
+  return runPythonScriptWithArgs(scriptPath, [], cwd);
+}
+
+async function runPythonScriptWithArgs(scriptPath: string, args: string[], cwd: string): Promise<void> {
   return new Promise((resolve, reject) => {
-    const pythonProcess = spawn('python3', [scriptPath], { cwd });
+    const pythonProcess = spawn('python3', [scriptPath, ...args], { cwd });
     
     pythonProcess.stdout.on('data', (data) => {
       process.stdout.write(chalk.gray(`  ${data}`));
