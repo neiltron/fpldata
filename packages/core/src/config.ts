@@ -1,7 +1,10 @@
+export type LeagueType = 'classic' | 'h2h';
+
 export interface FPLConfig {
   currentSeason: string; // "25_26" format
   dataSeason: string; // "2025-26" format
   leagueId: number;
+  leagueType: LeagueType;
   pocketbaseUrl: string;
   fplApiUrl: string;
   dataDir: string;
@@ -17,6 +20,7 @@ export class ConfigManager {
       currentSeason: process.env.FPL_SEASON || '25_26',
       dataSeason: this.seasonToData(process.env.FPL_SEASON || '25_26'),
       leagueId: parseInt(process.env.FPL_LEAGUE_ID || '712348'),
+      leagueType: (process.env.FPL_LEAGUE_TYPE as LeagueType) || 'h2h',
       pocketbaseUrl: process.env.POCKETBASE_URL || 'https://pb.growcup.lol',
       fplApiUrl: process.env.FPL_API_URL || 'https://fantasy.premierleague.com/api',
       dataDir: baseDir
@@ -91,6 +95,10 @@ export class ConfigManager {
 
   get dataDir(): string {
     return this.config.dataDir;
+  }
+
+  get leagueType(): LeagueType {
+    return this.config.leagueType;
   }
 
   updateSeason(season: string): void {

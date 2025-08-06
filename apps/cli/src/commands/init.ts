@@ -54,6 +54,7 @@ export function initCommand(program: Command, config: ConfigManager) {
           const args = [
             '--league-id', config.leagueId.toString(),
             '--base-url', config.fplApiUrl,
+            '--league-type', config.leagueType,
             '--output', config.getLeagueManagersPath()
           ];
           await runPythonScriptWithArgs(scriptPath, args, config.dataDir);
@@ -87,7 +88,8 @@ export function initCommand(program: Command, config: ConfigManager) {
           const args = [
             '--league-id', config.leagueId.toString(),
             '--season', config.currentSeason,
-            '--base-url', config.fplApiUrl
+            '--base-url', config.fplApiUrl,
+            '--league-type', config.leagueType
           ];
           await runPythonScriptWithArgs(scriptPath, args, config.dataDir);
           spinner.succeed('Fetched manager rosters');
@@ -111,7 +113,9 @@ async function runPythonScript(scriptPath: string, cwd: string): Promise<void> {
 
 async function runPythonScriptWithArgs(scriptPath: string, args: string[], cwd: string): Promise<void> {
   return new Promise((resolve, reject) => {
-    const pythonProcess = spawn('python3', [scriptPath, ...args], { cwd });
+    // Use the venv Python interpreter from parent directory
+    const venvPython = path.join(cwd, '.venv', 'bin', 'python');
+    const pythonProcess = spawn(venvPython, [scriptPath, ...args], { cwd });
     
     pythonProcess.stdout.on('data', (data) => {
       process.stdout.write(chalk.gray(`  ${data}`));

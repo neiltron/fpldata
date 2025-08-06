@@ -85,7 +85,9 @@ export class FPLClient {
   }
 
   async getLeague(leagueId: number, page: number = 1): Promise<LeagueData> {
-    return this.fetch<LeagueData>(`/leagues-classic/${leagueId}/standings/?page_new_entries=1&page_standings=${page}`);
+    const leagueType = this.config.leagueType;
+    const endpoint = leagueType === 'h2h' ? 'leagues-h2h' : 'leagues-classic';
+    return this.fetch<LeagueData>(`/${endpoint}/${leagueId}/standings/?page_new_entries=1&page_standings=${page}`);
   }
 
   async getManager(managerId: number): Promise<ManagerData> {
