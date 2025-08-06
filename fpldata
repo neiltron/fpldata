@@ -5,8 +5,8 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # Check if FPL_DATA_DIR is set
 if [ -z "$FPL_DATA_DIR" ]; then
-  # Try to infer it from the script location
-  export FPL_DATA_DIR="$(cd "$SCRIPT_DIR/../../.." && pwd)"
+  # Try to infer it from the script location (fpldata is in queries/fpldata)
+  export FPL_DATA_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
 fi
 
 # Run the CLI through the dev script

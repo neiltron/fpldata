@@ -25,6 +25,9 @@
   "devDependencies": {
     "@types/bun": "latest",
     "@types/node": "^20.0.0",
+    "aws-sdk": "^2.1692.0",
+    "mock-aws-s3": "^4.0.2",
+    "nock": "^14.0.8",
     "typescript": "^5.0.0"
   }
 }

@@ -1,7 +1,7 @@
 // Placeholder for future TypeScript migration of scraping functionality
 // Currently, the CLI wraps the existing Python scripts
 
-export { ScraperPlaceholder } from './scraper';
+
 
 export class ScraperPlaceholder {
   // TODO: Migrate global_scraper.py functionality

@@ -1,5 +1,6 @@
 #!/bin/bash
 
+cd "$(dirname "$0")/.."
 echo "🔨 Building FPLData packages..."
 
 # Install dependencies
